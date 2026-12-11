@@ -1,0 +1,46 @@
+
+@model InventoryMvcApp.Models.BorrowRecord
+@{ ViewData["Title"] = "New Borrow"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white"><h4 class="mb-0">New Borrow Record</h4></div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="BorrowerId" class="form-label"></label>
+                        <select asp-for="BorrowerId" asp-items="ViewBag.BorrowerId" class="form-select">
+                            <option value="">-- Select Borrower --</option>
+                        </select>
+                        <span asp-validation-for="BorrowerId" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="EquipmentId" class="form-label"></label>
+                        <select asp-for="EquipmentId" asp-items="ViewBag.EquipmentId" class="form-select">
+                            <option value="">-- Select Equipment --</option>
+                        </select>
+                        <span asp-validation-for="EquipmentId" class="text-danger"></span>
+                        <div class="form-text">
+                            Equipment marked <em>UNDER REPAIR</em> cannot be borrowed.
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Quantity" class="form-label"></label>
+                        <input asp-for="Quantity" class="form-control" value="1" />
+                        <span asp-validation-for="Quantity" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="BorrowDate" class="form-label"></label>
+                        <input asp-for="BorrowDate" type="date" class="form-control" />
+                        <span asp-validation-for="BorrowDate" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-success">Save Borrow</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

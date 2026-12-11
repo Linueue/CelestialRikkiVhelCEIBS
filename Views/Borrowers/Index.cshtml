@@ -1,0 +1,43 @@
+
+@model IEnumerable<InventoryMvcApp.Models.Borrower>
+@{ ViewData["Title"] = "Borrowers"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Borrowers</h2>
+    <a asp-action="Create" class="btn btn-primary">Add Borrower</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No borrowers yet.</div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th><th>Full Name</th><th>ID Number</th>
+                        <th>Active Borrows</th><th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in Model)
+                    {
+                        <tr>
+                            <td>@b.Id</td>
+                            <td class="fw-semibold">@b.FullName</td>
+                            <td>@b.IdNumber</td>
+                            <td><span class="badge bg-info text-dark">@b.BorrowRecords.Count(r => !r.IsReturned)</span></td>
+                            <td class="text-end">
+                                <a asp-action="Edit" asp-route-id="@b.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@b.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

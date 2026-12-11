@@ -1,0 +1,70 @@
+
+@model InventoryMvcApp.Models.Equipment
+@{ ViewData["Title"] = "Add Equipment"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white"><h4 class="mb-0">Add Equipment</h4></div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="AssetTag" class="form-label"></label>
+                            <input asp-for="AssetTag" class="form-control" placeholder="e.g., LAB-PC-001" />
+                            <span asp-validation-for="AssetTag" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ItemName" class="form-label"></label>
+                            <input asp-for="ItemName" class="form-control" placeholder="e.g., Canon DSLR" />
+                            <span asp-validation-for="ItemName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Brand" class="form-label"></label>
+                            <input asp-for="Brand" class="form-control" />
+                            <span asp-validation-for="Brand" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CategoryId" class="form-label"></label>
+                            <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-select">
+                                <option value="">-- Select Category --</option>
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="UnitCost" class="form-label"></label>
+                            <input asp-for="UnitCost" class="form-control" />
+                            <span asp-validation-for="UnitCost" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="TotalQuantity" class="form-label"></label>
+                            <input asp-for="TotalQuantity" class="form-control" value="1" />
+                            <span asp-validation-for="TotalQuantity" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="AvailableStock" class="form-label"></label>
+                            <input asp-for="AvailableStock" class="form-control" value="1" />
+                            <span asp-validation-for="AvailableStock" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="DateAcquired" class="form-label"></label>
+                            <input asp-for="DateAcquired" type="date" class="form-control" />
+                            <span asp-validation-for="DateAcquired" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                            <div class="form-check">
+                                <input asp-for="IsOperational" class="form-check-input" />
+                                <label asp-for="IsOperational" class="form-check-label"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a asp-action="Index" class="btn btn-secondary">Back</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

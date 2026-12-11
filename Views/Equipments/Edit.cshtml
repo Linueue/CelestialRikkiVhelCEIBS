@@ -1,0 +1,65 @@
+
+@model InventoryMvcApp.Models.Equipment
+@{ ViewData["Title"] = "Edit Equipment"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white"><h4 class="mb-0">Edit Equipment</h4></div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="AssetTag" class="form-label"></label>
+                            <input asp-for="AssetTag" class="form-control" />
+                            <span asp-validation-for="AssetTag" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ItemName" class="form-label"></label>
+                            <input asp-for="ItemName" class="form-control" />
+                            <span asp-validation-for="ItemName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Brand" class="form-label"></label>
+                            <input asp-for="Brand" class="form-control" />
+                            <span asp-validation-for="Brand" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CategoryId" class="form-label"></label>
+                            <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-select"></select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="UnitCost" class="form-label"></label>
+                            <input asp-for="UnitCost" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="TotalQuantity" class="form-label"></label>
+                            <input asp-for="TotalQuantity" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="AvailableStock" class="form-label"></label>
+                            <input asp-for="AvailableStock" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="DateAcquired" class="form-label"></label>
+                            <input asp-for="DateAcquired" type="date" class="form-control" />
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                            <div class="form-check">
+                                <input asp-for="IsOperational" class="form-check-input" />
+                                <label asp-for="IsOperational" class="form-check-label"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                    <button type="submit" class="btn btn-primary">Update</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

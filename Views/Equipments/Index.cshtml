@@ -1,0 +1,92 @@
+
+@model IEnumerable<InventoryMvcApp.Models.Equipment>
+@{ ViewData["Title"] = "Equipments"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Equipments</h2>
+    <a asp-action="Create" class="btn btn-primary">Add Equipment</a>
+</div>
+
+<form asp-action="Index" method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label fw-semibold">Search Item Name / Asset Tag</label>
+            <input type="text" name="searchString" value="@ViewBag.CurrentSearch"
+                   class="form-control" placeholder="e.g., Canon, LAB-PC-001" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-semibold">Filter by Category</label>
+            <select name="categoryId" asp-items="ViewBag.Categories" class="form-select">
+                <option value="">All Categories</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No equipment matches.</div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Asset Tag</th><th>Item Name</th><th>Brand</th>
+                        <th>Category</th><th>Cost</th><th>Stock</th>
+                        <th>Acquired</th><th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var e in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@e.AssetTag</td>
+                            <td>@e.ItemName</td>
+                            <td>@e.Brand</td>
+                            <td>@e.Category?.Name</td>
+                            <td>@e.UnitCost.ToString("N2")</td>
+                            <td>
+                                @if (e.AvailableStock == 0)
+                                {
+                                    <span class="badge bg-danger">0 / @e.TotalQuantity</span>
+                                }
+                                else if (e.AvailableStock < e.TotalQuantity)
+                                {
+                                    <span class="badge bg-warning text-dark">@e.AvailableStock / @e.TotalQuantity</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">@e.AvailableStock / @e.TotalQuantity</span>
+                                }
+                            </td>
+                            <td>@e.DateAcquired.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                @if (e.IsOperational)
+                                {
+                                    <span class="badge bg-success">Operational</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Under Repair</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Details" asp-route-id="@e.Id" class="btn btn-sm btn-outline-info">Details</a>
+                                <a asp-action="Edit" asp-route-id="@e.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@e.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

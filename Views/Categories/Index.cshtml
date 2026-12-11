@@ -1,0 +1,42 @@
+
+@model IEnumerable<InventoryMvcApp.Models.Category>
+@{ ViewData["Title"] = "Categories"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Categories</h2>
+    <a asp-action="Create" class="btn btn-primary">Add Category</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No categories yet. Create one first.</div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th><th>Name</th><th>Equipment Count</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td>@c.Id</td>
+                            <td class="fw-semibold">@c.Name</td>
+                            <td><span class="badge bg-info text-dark">@c.Equipments.Count item(s)</span></td>
+                            <td class="text-end">
+                                <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

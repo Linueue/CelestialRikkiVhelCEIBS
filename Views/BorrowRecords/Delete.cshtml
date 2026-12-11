@@ -1,0 +1,26 @@
+
+@model InventoryMvcApp.Models.BorrowRecord
+@{ ViewData["Title"] = "Delete Borrow Record"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white"><h4 class="mb-0">Delete Borrow Record</h4></div>
+            <div class="card-body">
+                <p>Delete borrow record for <strong>@Model.Borrower?.FullName</strong>
+                   of <strong>@Model.Equipment?.ItemName</strong> (Qty @Model.Quantity)?</p>
+                @if (!Model.IsReturned)
+                {
+                    <div class="alert alert-warning">
+                        This record is still active. Deleting it will restore @Model.Quantity unit(s) back to stock.
+                    </div>
+                }
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
